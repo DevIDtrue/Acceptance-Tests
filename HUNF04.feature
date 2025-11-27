@@ -1,6 +1,12 @@
-Feature: Usabilidad del sistema
+Feature: RNF04 - Usabilidad
+    como <usuario>
+    quiero una interfaz intuitiva
+    para encontrar funciones fácilmente
 
-  Scenario: Navegación intuitiva
-    Given que el usuario accede al menú principal
-    When busca una funcionalidad básica
-    Then la encuentra sin necesidad de tutoriales
+Scenario Outline: Navegación intuitiva
+    Cuando el <usuario> acceda al menú principal
+    Entonces encuentra la opción <opción> sin dificultad
+
+Examples:
+    | usuario                  | opción |
+    | COD0024 - Valeria Torres | "Monitoreo IoT" |

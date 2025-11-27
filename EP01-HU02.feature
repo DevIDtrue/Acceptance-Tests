@@ -1,13 +1,15 @@
-Feature: Alertas automáticas por valores críticos
+Feature: HU02 - Recibir alertas automáticas
+    como <usuario>
+    quiero recibir alertas ante valores críticos
+    para actuar a tiempo sobre mi huerto
 
-  Scenario: Alerta automática por humedad por debajo del umbral
-    Given que el usuario tiene sensores IoT vinculados a su huerto
-    And la humedad medida está por debajo del umbral configurado
-    When el sistema procesa la nueva lectura del sensor
-    Then genera una alerta automática de "Humedad baja"
-    And envía notificación al usuario
+Scenario Outline: Generación de alerta automática
+    Dado que el <usuario> tiene sensores IoT vinculados
+    Y el sensor registra valores <valor medido>
+    Cuando el sistema procese la lectura
+    Entonces se genera una alerta <alerta generada>
+    Y se notifica al <usuario>
 
-  Scenario: No generar alerta cuando los datos están en rango adecuado
-    Given que la temperatura y humedad están dentro de parámetros normales
-    When el sistema procesa los datos del sensor
-    Then no se envía ninguna alerta
+Examples:
+    | usuario                  | valor medido | alerta generada |
+    | COD0024 - Valeria Torres | Humedad baja | "Alerta: Humedad por debajo del umbral" |

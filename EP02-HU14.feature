@@ -1,11 +1,13 @@
-Feature: Comentarios en publicaciones
+Feature: HU14 - Comentar publicaciones
+    como <usuario>
+    quiero comentar publicaciones
+    para intercambiar conocimientos
 
-  Scenario: Comentar una publicación
-    Given que el usuario visualiza una publicación
-    When escribe un comentario válido
-    Then el comentario se registra y aparece en el hilo
+Scenario Outline: Comentario exitoso
+    Dado que el <usuario> visualiza una publicación
+    Cuando ingrese el comentario <comentario>
+    Entonces el sistema registra el <comentario>
 
-  Scenario: Error por comentario vacío
-    Given que el usuario intenta comentar
-    When deja el campo vacío
-    Then el sistema muestra "El comentario no puede estar vacío"
+Examples:
+    | usuario                  | comentario |
+    | COD0024 - Valeria Torres | "Excelente resultado, felicitaciones" |

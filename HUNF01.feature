@@ -1,7 +1,12 @@
-Feature: Disponibilidad del sistema
+Feature: RNF01 - Disponibilidad 24/7
+    como <usuario>
+    necesito acceso continuo al sistema
+    para utilizarlo en cualquier momento
 
-  Scenario: Acceso exitoso en cualquier momento
-    Given que el usuario intenta acceder al sistema en cualquier horario
-    When el servidor está operativo
-    Then el acceso se realiza sin interrupciones
+Scenario Outline: Acceso disponible
+    Cuando el <usuario> intente acceder al sistema
+    Entonces el sistema responde con <estado>
 
+Examples:
+    | usuario                  | estado |
+    | COD0024 - Valeria Torres | "Disponible" |

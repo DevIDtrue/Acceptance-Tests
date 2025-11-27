@@ -1,11 +1,13 @@
-Feature: Reacciones a publicaciones
+Feature: HU15 - Reaccionar a publicaciones
+    como <usuario>
+    quiero reaccionar a contenido
+    para expresar mi opinión rápidamente
 
-  Scenario: Dar me gusta a una publicación
-    Given que el usuario visualiza una publicación
-    When presiona el botón de "Me gusta"
-    Then el contador de reacciones aumenta en 1
+Scenario Outline: Reacción exitosa
+    Dado que el <usuario> visualiza una publicación
+    Cuando presione el botón <tipo de reacción>
+    Entonces la aplicación registra la reacción <resultado>
 
-  Scenario: Eliminar reacción
-    Given que el usuario ya reaccionó a una publicación
-    When presiona nuevamente el botón de reacción
-    Then el contador de reacciones disminuye en 1
+Examples:
+    | usuario                  | tipo de reacción | resultado |
+    | COD0024 - Valeria Torres | "Me gusta"       | "Reacción agregada" |

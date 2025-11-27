@@ -1,6 +1,12 @@
-Feature: Rendimiento del sistema
+Feature: RNF02 - Rendimiento
+    como <usuario>
+    quiero tiempos de respuesta rápidos
+    para navegar sin retrasos
 
-  Scenario: Respuesta rápida en cargas principales
-    Given que el usuario accede al módulo principal
-    When el sistema carga el panel
-    Then la respuesta debe tardar menos de 2 segundos
+Scenario Outline: Tiempo de respuesta adecuado
+    Cuando el <usuario> cargue la pantalla <pantalla>
+    Entonces el sistema responde en <tiempo>
+
+Examples:
+    | usuario                  | pantalla        | tiempo |
+    | COD0024 - Valeria Torres | Panel principal | "< 2 segundos" |

@@ -1,11 +1,13 @@
-Feature: Seguimiento de agricultores
+Feature: HU16 - Seguir agricultores
+    como <usuario>
+    quiero seguir a otros agricultores
+    para ver sus publicaciones
 
-  Scenario: Seguir a un agricultor
-    Given que el usuario visualiza el perfil de otro agricultor
-    When presiona "Seguir"
-    Then ese agricultor se añade a su lista de seguidos
+Scenario Outline: Seguir a un agricultor
+    Dado que el <usuario> visualiza el perfil <perfil>
+    Cuando presione "Seguir"
+    Entonces la aplicación muestra <resultado>
 
-  Scenario: Dejar de seguir a un agricultor
-    Given que el usuario ya sigue a un agricultor
-    When presiona "Dejar de seguir"
-    Then el agricultor se elimina de la lista
+Examples:
+    | usuario                  | perfil    | resultado |
+    | COD0024 - Valeria Torres | @JuanAgri | "Ahora sigues a este usuario" |

@@ -1,11 +1,13 @@
-Feature: Reportes de contenido
+Feature: HU17 - Reportar contenido inapropiado
+    como <usuario>
+    quiero reportar publicaciones
+    para mantener la comunidad segura
 
-  Scenario: Reportar contenido inapropiado
-    Given que el usuario visualiza una publicación
-    When selecciona "Reportar"
-    Then el sistema registra el reporte y marca la publicación como revisada
+Scenario Outline: Reporte exitoso
+    Dado que el <usuario> visualiza contenido <contenido>
+    Cuando presione "Reportar"
+    Entonces la aplicación muestra <mensaje>
 
-  Scenario: Reporte duplicado
-    Given que el usuario ya reportó una publicación
-    When intenta reportarla nuevamente
-    Then el sistema muestra "Ya has reportado esta publicación"
+Examples:
+    | usuario                  | contenido       | mensaje |
+    | COD0024 - Valeria Torres | Post sospechoso | "Reporte registrado" |

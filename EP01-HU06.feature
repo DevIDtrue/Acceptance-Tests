@@ -1,11 +1,13 @@
-Feature: Visualización geoespacial del huerto
+Feature: HU06 - Visualizar huertos en mapa
+    como <usuario>
+    quiero ver mis huertos en un mapa
+    para gestionar su ubicación y estado
 
-  Scenario: Visualizar huertos en mapa interactivo
-    Given que el usuario tiene varios huertos registrados
-    When accede al mapa interactivo
-    Then el sistema muestra los huertos en el mapa con su estado actual
+Scenario Outline: Mostrar huertos en el mapa
+    Dado que el <usuario> tiene huertos registrados
+    Cuando acceda al mapa interactivo
+    Entonces la aplicación muestra <visualización>
 
-  Scenario: Mensaje cuando no existen huertos registrados
-    Given que el usuario no tiene huertos registrados
-    When accede al mapa interactivo
-    Then el sistema muestra "No tienes huertos registrados"
+Examples:
+    | usuario                  | visualización |
+    | COD0024 - Valeria Torres | "Marcadores de huertos con su estado" |

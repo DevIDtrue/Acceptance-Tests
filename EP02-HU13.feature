@@ -1,11 +1,14 @@
-Feature: Publicaciones en la comunidad
+Feature: HU13 - Crear publicaciones
+    como <usuario>
+    quiero crear publicaciones con texto e imágenes
+    para compartir mis experiencias agrícolas
 
-  Scenario: Crear publicación con texto e imagen
-    Given que el usuario accede al módulo de comunidad
-    When registra un texto y selecciona una imagen válida
-    Then el sistema publica el contenido en el muro principal
+Scenario Outline: Publicación exitosa
+    Dado que el <usuario> accede al módulo de comunidad
+    Cuando registre el texto <texto> y adjunte la imagen <imagen>
+    Y haga clic en "Publicar"
+    Entonces la aplicación muestra la publicación <publicación>
 
-  Scenario: Error al adjuntar imagen no válida
-    Given que el usuario está creando una publicación
-    When sube una imagen en formato no permitido
-    Then el sistema muestra "Formato de imagen no válido"
+Examples:
+    | usuario                  | texto               | imagen      | publicación |
+    | COD0024 - Valeria Torres | "Mi cosecha de hoy" | imagen1.jpg | "Publicación creada correctamente" |

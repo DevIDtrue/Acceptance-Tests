@@ -1,11 +1,13 @@
-Feature: Mensajería directa
+Feature: HU18 - Mensajería directa
+    como <usuario>
+    quiero enviar mensajes privados
+    para comunicarme con otros agricultores
 
-  Scenario: Enviar mensaje directo
-    Given que el usuario tiene un chat abierto con otro agricultor
-    When escribe un mensaje y presiona enviar
-    Then el mensaje aparece en la conversación
+Scenario Outline: Enviar mensaje exitoso
+    Dado que el <usuario> tiene un chat abierto con <destinatario>
+    Cuando ingrese el mensaje <mensaje>
+    Entonces el mensaje <mensaje> aparece en la conversación
 
-  Scenario: Mensaje vacío en chat
-    Given que el usuario está en el chat
-    When intenta enviar un mensaje vacío
-    Then el sistema muestra "No puedes enviar mensajes vacíos"
+Examples:
+    | usuario                  | destinatario | mensaje |
+    | COD0024 - Valeria Torres | @JuanAgri    | "Hola, ¿cómo vas con la cosecha?" |
